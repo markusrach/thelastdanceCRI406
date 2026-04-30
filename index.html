@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRI406 — Gotta Protect 'Em All: The Pokémon IP Dilemma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Bungee&family=Outfit:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pk-yellow: #ffcb05;
+    --pk-blue: #3d7dca;
+    --pk-deep-blue: #003a70;
+    --pk-red: #ee1515;
+    --pk-dark-red: #a4161a;
+    --pk-cream: #fff8e1;
+    --pk-ink: #1a1a2e;
+    --pk-gold: #d4af37;
+    --energy-fire: #f08030;
+    --energy-water: #6890f0;
+    --energy-grass: #78c850;
+    --energy-electric: #f8d030;
+    --energy-psychic: #f85888;
+    --energy-dark: #2c2c44;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(61, 125, 202, 0.18) 0, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(255, 203, 5, 0.15) 0, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(238, 21, 21, 0.08) 0, transparent 60%),
+      #0d1224;
+    color: var(--pk-cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== HEADER ===== */
+  .pokeball-decor {
+    position: absolute;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background:
+      linear-gradient(to bottom, var(--pk-red) 50%, #f8f8f8 50%);
+    border: 8px solid var(--pk-ink);
+    opacity: 0.08;
+    z-index: 0;
+  }
+  .pokeball-decor::after {
+    content: '';
+    position: absolute; top: 50%; left: 0; right: 0;
+    height: 16px;
+    background: var(--pk-ink);
+    transform: translateY(-50%);
+  }
+  .pokeball-decor::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    width: 50px; height: 50px;
+    background: #f8f8f8;
+    border: 12px solid var(--pk-ink);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+  }
+  .pokeball-1 { top: 40px; right: -60px; transform: rotate(15deg); }
+  .pokeball-2 { bottom: 200px; left: -80px; transform: rotate(-25deg); }
+
+  header.hero {
+    text-align: center;
+    padding: 48px 20px 56px;
+    position: relative;
+    border: 4px solid var(--pk-yellow);
+    border-radius: 24px;
+    background:
+      linear-gradient(135deg, rgba(61, 125, 202, 0.25), rgba(238, 21, 21, 0.15));
+    box-shadow:
+      0 0 0 4px var(--pk-deep-blue),
+      0 20px 60px rgba(0,0,0,0.5),
+      inset 0 0 80px rgba(255, 203, 5, 0.08);
+    overflow: hidden;
+  }
+
+  .course-tag {
+    display: inline-block;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    color: var(--pk-ink);
+    background: var(--pk-yellow);
+    padding: 8px 16px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    box-shadow: 4px 4px 0 var(--pk-deep-blue);
+  }
+
+  h1.title {
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(32px, 5.5vw, 56px);
+    line-height: 1.05;
+    color: var(--pk-yellow);
+    text-shadow:
+      3px 3px 0 var(--pk-deep-blue),
+      6px 6px 0 var(--pk-red),
+      9px 9px 0 rgba(0,0,0,0.4);
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  h1.title .accent { color: #fff; display: block; font-size: 0.55em; margin-top: 8px; letter-spacing: 4px; }
+
+  .subtitle {
+    font-size: 18px;
+    max-width: 720px;
+    margin: 0 auto;
+    color: rgba(255, 248, 225, 0.85);
+    font-weight: 300;
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    margin-top: 56px;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    color: var(--pk-yellow);
+    margin-bottom: 12px;
+    letter-spacing: 1.5px;
+  }
+
+  h2 {
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(26px, 3.5vw, 38px);
+    color: #fff;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+    text-shadow: 2px 2px 0 var(--pk-deep-blue), 4px 4px 0 rgba(0,0,0,0.3);
+  }
+
+  .panel {
+    background: rgba(20, 28, 56, 0.85);
+    border: 3px solid var(--pk-blue);
+    border-radius: 18px;
+    padding: 28px 32px;
+    box-shadow: 0 0 0 3px rgba(255, 203, 5, 0.4), 0 12px 30px rgba(0,0,0,0.4);
+    backdrop-filter: blur(6px);
+  }
+
+  .panel p { margin-bottom: 12px; }
+  .panel p:last-child { margin-bottom: 0; }
+  .panel strong { color: var(--pk-yellow); }
+  .panel em { color: #ffb6b6; font-style: normal; font-weight: 600; }
+
+  /* ===== CASE FILES (the "vs" cards) ===== */
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+  }
+
+  .case-card {
+    background: linear-gradient(160deg, #1a2348, #0c1130);
+    border: 3px solid var(--pk-yellow);
+    border-radius: 14px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+  .case-card:hover { transform: translateY(-4px) rotate(-0.5deg); }
+  .case-card::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, var(--energy-electric), transparent 70%);
+    opacity: 0.3;
+  }
+  .case-card .energy-badge {
+    display: inline-block;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    color: #fff;
+    text-transform: uppercase;
+  }
+  .case-card .case-title {
+    font-family: 'Bungee', sans-serif;
+    font-size: 18px;
+    color: var(--pk-yellow);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .case-card .case-desc {
+    font-size: 14px;
+    color: rgba(255, 248, 225, 0.85);
+  }
+
+  /* ===== QUIZ ===== */
+  .quiz-question {
+    background: linear-gradient(180deg, rgba(255, 203, 5, 0.08), rgba(61, 125, 202, 0.08));
+    border: 3px solid var(--pk-yellow);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .q-number {
+    position: absolute;
+    top: -16px; left: 24px;
+    background: var(--pk-red);
+    color: #fff;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 3px solid var(--pk-yellow);
+    box-shadow: 3px 3px 0 var(--pk-ink);
+  }
+
+  .q-prompt {
+    font-size: 17px;
+    margin-bottom: 18px;
+    margin-top: 6px;
+    color: #fff;
+    font-weight: 500;
+  }
+  .q-context {
+    font-size: 14px;
+    color: rgba(255, 248, 225, 0.7);
+    background: rgba(0,0,0,0.25);
+    padding: 12px 14px;
+    border-left: 3px solid var(--pk-blue);
+    border-radius: 4px;
+    margin-bottom: 18px;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 203, 5, 0.3);
+    border-radius: 10px;
+    padding: 14px 18px;
+    cursor: pointer;
+    color: var(--pk-cream);
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    text-align: left;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .option:hover:not(.disabled) {
+    border-color: var(--pk-yellow);
+    background: rgba(255, 203, 5, 0.1);
+    transform: translateX(4px);
+  }
+  .option .letter {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    color: var(--pk-yellow);
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .option.selected { border-color: var(--pk-yellow); background: rgba(255, 203, 5, 0.15); }
+  .option.correct {
+    border-color: #4ade80;
+    background: rgba(74, 222, 128, 0.18);
+  }
+  .option.correct .letter { color: #4ade80; }
+  .option.incorrect {
+    border-color: var(--pk-red);
+    background: rgba(238, 21, 21, 0.18);
+  }
+  .option.incorrect .letter { color: var(--pk-red); }
+  .option.disabled { cursor: default; }
+
+  .feedback {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    display: none;
+    line-height: 1.5;
+  }
+  .feedback.show { display: block; animation: slide-down 0.3s ease; }
+  .feedback.correct { background: rgba(74, 222, 128, 0.12); border: 2px solid #4ade80; }
+  .feedback.incorrect { background: rgba(238, 21, 21, 0.12); border: 2px solid var(--pk-red); }
+  .feedback strong { display: block; margin-bottom: 6px; font-family: 'Bungee', sans-serif; letter-spacing: 1px; }
+
+  @keyframes slide-down {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== SUBMIT / PROGRESS ===== */
+  .quiz-progress {
+    position: sticky;
+    top: 16px;
+    z-index: 5;
+    background: rgba(13, 18, 36, 0.95);
+    border: 3px solid var(--pk-yellow);
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(8px);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+  }
+  .progress-bar {
+    flex: 1;
+    margin: 0 16px;
+    height: 16px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 8px;
+    border: 2px solid var(--pk-deep-blue);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pk-yellow), var(--pk-red));
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  .submit-btn {
+    display: block;
+    margin: 32px auto 0;
+    padding: 18px 48px;
+    font-family: 'Bungee', sans-serif;
+    font-size: 22px;
+    color: var(--pk-ink);
+    background: linear-gradient(180deg, var(--pk-yellow), #f5a623);
+    border: 4px solid var(--pk-deep-blue);
+    border-radius: 14px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    box-shadow:
+      0 6px 0 var(--pk-deep-blue),
+      0 8px 20px rgba(0,0,0,0.4);
+    transition: all 0.15s ease;
+  }
+  .submit-btn:hover:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 4px 0 var(--pk-deep-blue), 0 6px 16px rgba(0,0,0,0.4);
+  }
+  .submit-btn:active:not(:disabled) {
+    transform: translateY(6px);
+    box-shadow: 0 0 0 var(--pk-deep-blue);
+  }
+  .submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ===== RESULT ===== */
+  #result-section { display: none; margin-top: 48px; }
+  #result-section.show { display: block; animation: slide-down 0.5s ease; }
+
+  .result-banner {
+    text-align: center;
+    padding: 40px 24px;
+    border-radius: 20px;
+    border: 4px solid var(--pk-yellow);
+    background: linear-gradient(135deg, rgba(61, 125, 202, 0.3), rgba(238, 21, 21, 0.2));
+    box-shadow: 0 0 0 4px var(--pk-deep-blue), 0 20px 50px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+  }
+  .result-banner.win::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 203, 5, 0.4), transparent 60%);
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+  }
+  .result-score {
+    font-family: 'Bungee', sans-serif;
+    font-size: clamp(48px, 8vw, 84px);
+    color: var(--pk-yellow);
+    text-shadow: 3px 3px 0 var(--pk-deep-blue), 6px 6px 0 var(--pk-red);
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .result-title {
+    font-family: 'Bungee', sans-serif;
+    font-size: 28px;
+    color: #fff;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .result-msg {
+    font-size: 16px;
+    color: rgba(255, 248, 225, 0.85);
+    max-width: 540px;
+    margin: 0 auto 20px;
+    position: relative;
+  }
+
+  .reward-btn {
+    display: inline-block;
+    padding: 16px 40px;
+    font-family: 'Bungee', sans-serif;
+    font-size: 18px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--pk-red), var(--pk-dark-red));
+    border: 3px solid var(--pk-yellow);
+    border-radius: 12px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    box-shadow: 0 6px 0 var(--pk-deep-blue);
+    margin-top: 12px;
+    position: relative;
+    transition: all 0.15s ease;
+    animation: bounce-soft 1.4s ease-in-out infinite;
+  }
+  @keyframes bounce-soft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  .reward-btn:hover { background: linear-gradient(135deg, var(--pk-yellow), #f5a623); color: var(--pk-ink); }
+
+  .restart-btn {
+    display: inline-block;
+    padding: 12px 28px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    color: var(--pk-cream);
+    background: transparent;
+    border: 2px solid var(--pk-blue);
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 16px;
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  .restart-btn:hover { background: var(--pk-blue); }
+
+  /* ===== CARD PACK MODAL ===== */
+  .pack-modal {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 24px;
+  }
+  .pack-modal.show { display: flex; animation: fade-in 0.4s ease; }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+  .pack-stage {
+    text-align: center;
+    width: 100%;
+    max-width: 980px;
+    position: relative;
+  }
+
+  .close-modal {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: var(--pk-red);
+    color: #fff;
+    border: 3px solid var(--pk-yellow);
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 10;
+  }
+
+  /* The pack itself */
+  .booster-pack {
+    width: 240px;
+    height: 380px;
+    margin: 40px auto;
+    border-radius: 14px;
+    cursor: pointer;
+    position: relative;
+    background:
+      linear-gradient(135deg, var(--pk-red) 0%, var(--pk-dark-red) 50%, #4a0e0e 100%);
+    border: 4px solid var(--pk-yellow);
+    box-shadow:
+      0 0 0 3px var(--pk-deep-blue),
+      0 20px 60px rgba(238, 21, 21, 0.5),
+      inset 0 0 60px rgba(0,0,0,0.4);
+    transition: transform 0.3s ease;
+    overflow: hidden;
+  }
+  .booster-pack:hover { transform: scale(1.04) rotate(-2deg); }
+  .booster-pack.opened { animation: pack-explode 0.8s ease forwards; }
+  @keyframes pack-explode {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.15) rotate(8deg); }
+    100% { transform: scale(0); opacity: 0; }
+  }
+
+  .pack-shine {
+    position: absolute;
+    top: 0; left: -50%;
+    width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shine 2.5s linear infinite;
+  }
+  @keyframes shine {
+    0% { left: -50%; } 100% { left: 150%; }
+  }
+
+  .pack-label {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-4deg);
+    text-align: center;
+    z-index: 2;
+    width: 90%;
+  }
+  .pack-label .pack-logo {
+    font-family: 'Bungee', sans-serif;
+    font-size: 32px;
+    color: var(--pk-yellow);
+    text-shadow: 2px 2px 0 var(--pk-deep-blue), 4px 4px 0 #000;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .pack-label .pack-set {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: #fff;
+    letter-spacing: 2px;
+    background: var(--pk-ink);
+    padding: 6px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-top: 8px;
+    border: 2px solid var(--pk-yellow);
+  }
+
+  .pack-prompt {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 13px;
+    color: var(--pk-yellow);
+    margin-top: 12px;
+    animation: blink-text 1s step-end infinite;
+  }
+  @keyframes blink-text {
+    50% { opacity: 0.4; }
+  }
+
+  /* Cards revealed */
+  .cards-reveal {
+    display: none;
+    margin-top: 12px;
+  }
+  .cards-reveal.show { display: block; animation: fade-in 0.6s ease; }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 220px));
+    gap: 22px;
+    justify-content: center;
+    margin: 28px 0;
+    perspective: 1000px;
+  }
+
+  /* Generic Pokémon card */
+  .tcg-card {
+    width: 220px;
+    height: 308px;
+    border-radius: 14px;
+    padding: 8px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.4s ease;
+    cursor: pointer;
+    opacity: 0;
+    animation: card-pop-in 0.6s ease forwards;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    color: var(--pk-ink);
+  }
+  .tcg-card:nth-child(1) { animation-delay: 0.1s; }
+  .tcg-card:nth-child(2) { animation-delay: 0.25s; }
+  .tcg-card:nth-child(3) { animation-delay: 0.4s; }
+  .tcg-card:nth-child(4) { animation-delay: 0.55s; }
+  .tcg-card:nth-child(5) { animation-delay: 0.7s; }
+  @keyframes card-pop-in {
+    0% { opacity: 0; transform: translateY(40px) rotateY(180deg); }
+    60% { opacity: 1; transform: translateY(-8px) rotateY(0); }
+    100% { opacity: 1; transform: translateY(0) rotateY(0); }
+  }
+
+  .tcg-card:hover { transform: translateY(-8px) scale(1.04); }
+
+  .card-fire { background: linear-gradient(135deg, #ff9966, #ff5e3a); }
+  .card-water { background: linear-gradient(135deg, #6dd5ed, #2193b0); }
+  .card-grass { background: linear-gradient(135deg, #a8e063, #56ab2f); }
+  .card-electric { background: linear-gradient(135deg, #ffe259, #ffa751); }
+  .card-psychic { background: linear-gradient(135deg, #ff6e7f, #bfe9ff); }
+
+  .card-inner {
+    background: var(--pk-cream);
+    border-radius: 8px;
+    height: 100%;
+    padding: 10px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .card-name {
+    font-family: 'Bungee', sans-serif;
+    font-size: 14px;
+    color: var(--pk-ink);
+    line-height: 1;
+  }
+  .card-hp {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: var(--pk-red);
+  }
+
+  .card-art {
+    background: linear-gradient(135deg, #cdd9ff, #ffd9d9);
+    border: 2px solid var(--pk-ink);
+    border-radius: 4px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+    line-height: 1;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .card-meta {
+    font-size: 10px;
+    color: #555;
+    font-style: italic;
+    margin: 6px 0 4px;
+    text-align: center;
+  }
+
+  .card-attack {
+    border-top: 2px solid var(--pk-ink);
+    border-bottom: 2px solid var(--pk-ink);
+    padding: 4px 2px;
+    margin: 4px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card-attack-name {
+    font-family: 'Bungee', sans-serif;
+    font-size: 11px;
+    color: var(--pk-ink);
+  }
+  .card-attack-dmg {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: var(--pk-red);
+  }
+
+  .card-flavor {
+    font-size: 9px;
+    color: #444;
+    font-style: italic;
+    line-height: 1.3;
+    margin-top: auto;
+    padding: 4px;
+    background: rgba(0,0,0,0.05);
+    border-radius: 3px;
+  }
+
+  /* === HOLO ULTRA-RARE: TRUMP CARD === */
+  .holo-card {
+    width: 260px;
+    height: 364px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #ffd700, #ff8c00, #ffd700, #ff4500, #ffd700);
+    background-size: 400% 400%;
+    animation: holo-shift 4s ease infinite, card-pop-in 0.8s ease 0.9s forwards;
+    border-radius: 14px;
+    padding: 8px;
+    box-shadow:
+      0 0 30px rgba(255, 215, 0, 0.6),
+      0 0 60px rgba(255, 140, 0, 0.4),
+      0 12px 40px rgba(0,0,0,0.6);
+    opacity: 0;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+  }
+  .holo-card:hover { transform: scale(1.06) rotate(1deg); }
+  @keyframes holo-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .holo-card::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    background: linear-gradient(135deg, #fff, transparent, #fff, transparent, #fff);
+    border-radius: 16px;
+    z-index: -1;
+    animation: holo-shift 3s linear infinite;
+    opacity: 0.7;
+  }
+
+  .holo-inner {
+    background: var(--pk-cream);
+    border-radius: 8px;
+    height: 100%;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .holo-inner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 12px,
+        rgba(255, 215, 0, 0.12) 12px,
+        rgba(255, 215, 0, 0.12) 14px
+      );
+    pointer-events: none;
+  }
+
+  .holo-rarity {
+    position: absolute;
+    top: 8px; right: 10px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: var(--pk-gold);
+    z-index: 2;
+  }
+
+  .holo-card .card-name {
+    font-size: 17px;
+  }
+  .holo-card .card-art {
+    background: linear-gradient(180deg, #ffd700 0%, #ff8c00 60%, #cc4400 100%);
+    height: 150px;
+    font-size: 80px;
+    border: 3px solid var(--pk-gold);
+  }
+
+  .pull-rate {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    color: var(--pk-yellow);
+    margin-top: 14px;
+    letter-spacing: 1px;
+  }
+
+  .reveal-title {
+    font-family: 'Bungee', sans-serif;
+    font-size: 32px;
+    color: var(--pk-yellow);
+    text-shadow: 2px 2px 0 var(--pk-deep-blue), 4px 4px 0 var(--pk-red);
+    margin-bottom: 8px;
+  }
+  .reveal-sub {
+    font-size: 14px;
+    color: rgba(255, 248, 225, 0.85);
+    margin-bottom: 20px;
+  }
+
+  .ultra-rare-label {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px;
+    color: var(--pk-yellow);
+    margin: 30px 0 16px;
+    letter-spacing: 2px;
+    animation: blink-text 1.2s step-end infinite;
+  }
+
+  .footer-note {
+    text-align: center;
+    margin-top: 80px;
+    padding: 24px;
+    font-size: 13px;
+    color: rgba(255, 248, 225, 0.4);
+    font-style: italic;
+  }
+
+  /* mobile tuning */
+  @media (max-width: 600px) {
+    .container { padding: 16px 12px 60px; }
+    h1.title { font-size: 30px; }
+    .panel { padding: 20px; }
+    .quiz-question { padding: 22px 18px; }
+    .booster-pack { width: 200px; height: 320px; }
+    .cards-grid { gap: 16px; }
+    .tcg-card { width: 180px; height: 252px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="pokeball-decor pokeball-1"></div>
+<div class="pokeball-decor pokeball-2"></div>
+
+<div class="container">
+
+  <!-- ===== HEADER ===== -->
+  <header class="hero">
+    <div class="course-tag">CRI 406 · CASE STUDY</div>
+    <h1 class="title">Gotta Protect 'Em All<span class="accent">The Pokémon IP Dilemma</span></h1>
+    <p class="subtitle">A licensing & intellectual property case on the world's most valuable franchise — and the impossible balancing act between iron-fist enforcement and a fanbase that built the empire.</p>
+  </header>
+
+  <!-- ===== INTRODUCTION ===== -->
+  <section>
+    <div class="section-label">▸ BRIEFING</div>
+    <h2>The $150 Billion Question</h2>
+    <div class="panel">
+      <p>Pokémon is the highest-grossing media franchise in history — bigger than Mickey Mouse, bigger than Star Wars, bigger than Marvel. The vast majority of that revenue does not come from the video games. It comes from <strong>licensing</strong>: trading cards, merchandise, anime, films, theme parks, fashion collabs, mobile partnerships, and thousands of licensed product categories worldwide.</p>
+      <p>Sitting on top of this empire is <strong>The Pokémon Company (TPC)</strong>, jointly owned by Nintendo, Game Freak, and Creatures Inc. TPC is famous — or infamous — for its aggressive, almost legendary IP enforcement. Lawyers move fast. Cease-and-desists are routine. Fan projects vanish overnight.</p>
+      <p>And yet... <em>that fanbase is the engine of the entire franchise.</em> Without 25+ years of fan art, fan tournaments, fan ROM hacks, fan wikis, fan cosplay, and fan content, Pokémon is just another Nintendo IP. Every aggressive enforcement action risks alienating the very community that makes the brand worth protecting.</p>
+      <p>Your job in this case: <strong>understand the trade-offs, evaluate real-world decisions, and decide where the line should sit.</strong></p>
+    </div>
+  </section>
+
+  <!-- ===== CASE FILES ===== -->
+  <section>
+    <div class="section-label">▸ CASE FILES</div>
+    <h2>Six Battles Worth Studying</h2>
+    <div class="case-grid">
+
+      <div class="case-card">
+        <span class="energy-badge" style="background: var(--energy-fire);">⚔ Litigation</span>
+        <div class="case-title">Palworld (2024–)</div>
+        <div class="case-desc">Pocketpair's "Pokémon with guns" became a global hit. Nintendo and TPC sued — not for copyright, but on three Japanese <em>patents</em> covering capture mechanics. Why patents and not copyright? What's the strategy?</div>
+      </div>
+
+      <div class="case-card">
+        <span class="energy-badge" style="background: var(--energy-grass);">🛑 Takedown</span>
+        <div class="case-title">Pokémon Uranium / Prism</div>
+        <div class="case-desc">Two of the most celebrated fan-made games — millions of downloads, years of love — were hit with cease-and-desists right at launch. Players cried. The internet raged. Should TPC have looked the other way?</div>
+      </div>
+
+      <div class="case-card">
+        <span class="energy-badge" style="background: var(--energy-water);">📜 License</span>
+        <div class="case-title">Niantic & Pokémon GO</div>
+        <div class="case-desc">A textbook IP licensing deal: TPC licensed the brand to Niantic, who built the AR layer. When Niantic was sold to Scopely in 2025, what happens to a licensor when the licensee changes hands?</div>
+      </div>
+
+      <div class="case-card">
+        <span class="energy-badge" style="background: var(--energy-electric);">⚡ Tournament</span>
+        <div class="case-title">The "Twitch Plays Pokémon" Era</div>
+        <div class="case-desc">Unsanctioned fan tournaments (Smogon), competitive scenes built on fan rules, and unauthorized streams. TPC tolerated some, crushed others. The pattern reveals the real strategy.</div>
+      </div>
+
+      <div class="case-card">
+        <span class="energy-badge" style="background: var(--energy-psychic);">📡 Leaks</span>
+        <div class="case-title">The Teraleak (2024)</div>
+        <div class="case-desc">A massive internal data leak — unreleased designs, cancelled games, internal docs. TPC chased the leakers across jurisdictions. But fan communities openly discussed the contents. How do you enforce against information that's already everywhere?</div>
+      </div>
+
+      <div class="case-card">
+        <span class="energy-badge" style="background: var(--energy-dark); color:#fff;">🎨 Art</span>
+        <div class="case-title">Etsy Sellers & Fan Art</div>
+        <div class="case-desc">Tens of thousands of small creators sell handmade Pokémon merch on Etsy and Redbubble. TPC issues bulk DMCA takedowns periodically — but never sues individuals. Calculated mercy, or strategic hypocrisy?</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== THE FRAMEWORK ===== -->
+  <section>
+    <div class="section-label">▸ THE CORE TENSION</div>
+    <h2>Two Forces Pulling Opposite Ways</h2>
+    <div class="panel">
+      <p><strong>Force 1 — Why TPC must enforce:</strong> Trademark law in most jurisdictions follows a "use it or lose it" logic. If you don't actively defend your marks, you can lose them. Patents and copyrights set legal precedent through enforcement. Investors, licensees (Mattel, McDonald's, Longchamp), and trading-card collectors all need to trust that the IP is policed. A single tolerated knock-off can become evidence in the next defense.</p>
+      <p><strong>Force 2 — Why TPC must NOT over-enforce:</strong> Fan creativity is how Pokémon stays alive between official releases. The competitive scene, the YouTube tutorials, the Twitch streamers, the cosplay, the fan tournaments — these are <em>free marketing assets</em> worth billions. Crush them, and you crush demand. Worse, you generate the kind of viral PR backlash (see: Pokémon Uranium) that haunts the brand for years.</p>
+      <p>This isn't a problem you "solve." It's a tension you <em>manage</em>. The job of the licensing & IP strategist is to make calibrated decisions — case by case — about when to swing and when to look away.</p>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section>
+    <div class="section-label">▸ DECISION ARENA</div>
+    <h2>Your Turn — 10 Questions</h2>
+
+    <div class="quiz-progress">
+      <span id="progress-text">0 / 10</span>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <span id="score-display">★ 0</span>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <button class="submit-btn" id="submit-btn" disabled>SUBMIT ANSWERS</button>
+
+    <!-- ===== RESULT ===== -->
+    <div id="result-section">
+      <div class="result-banner" id="result-banner">
+        <div class="result-score" id="result-score">0/10</div>
+        <div class="result-title" id="result-title">Trainer Rank</div>
+        <div class="result-msg" id="result-msg"></div>
+        <button class="reward-btn" id="reward-btn" style="display:none;">🎁 OPEN YOUR BOOSTER PACK</button>
+        <br>
+        <button class="restart-btn" id="restart-btn">↺ Try Again</button>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="footer-note">
+    CRI 406 · Global Licensing, Intellectual Property & Distribution<br>
+    Case study designed for classroom discussion. Pokémon, Pikachu, and related marks are trademarks of The Pokémon Company / Nintendo / Game Freak / Creatures Inc.
+  </div>
+
+</div>
+
+<!-- ===== PACK MODAL ===== -->
+<div class="pack-modal" id="pack-modal">
+  <div class="pack-stage">
+    <button class="close-modal" id="close-modal">×</button>
+
+    <div id="pack-stage-1">
+      <div class="reveal-title">★ A WILD BOOSTER APPEARED ★</div>
+      <div class="reveal-sub">Tap the pack to open it.</div>
+      <div class="booster-pack" id="booster-pack">
+        <div class="pack-shine"></div>
+        <div class="pack-label">
+          <div class="pack-logo">CRI 406</div>
+          <div class="pack-set">EXPANSION · LICENSING DECK</div>
+        </div>
+      </div>
+      <div class="pack-prompt">▼ TAP TO OPEN ▼</div>
+    </div>
+
+    <div class="cards-reveal" id="cards-reveal">
+      <div class="reveal-title">YOU GOT 4 CARDS!</div>
+      <div class="cards-grid" id="cards-grid"></div>
+
+      <div class="ultra-rare-label">⚡ AND A SPECIAL ULTRA-RARE PULL ⚡</div>
+      <div id="holo-slot"></div>
+      <div class="pull-rate">PULL RATE: 1 IN 999 · CONGRATULATIONS, TRAINER</div>
+
+      <button class="restart-btn" id="close-after">CLOSE & RETURN TO CASE</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ============ QUIZ DATA ============
+  const QUESTIONS = [
+    {
+      q: "Nintendo and TPC sued Palworld on Japanese <strong>patents</strong> rather than copyright. What's the strategic logic behind that choice?",
+      context: "Palworld looks similar to Pokémon — but 'similar art style' is famously hard to win on copyright grounds. Patents cover specific mechanical claims.",
+      opts: [
+        "Patents have longer protection terms than copyright",
+        "Copyright requires proving direct copying; patents protect the underlying mechanic, which is easier to demonstrate and harder for Palworld to design around",
+        "Japanese courts don't recognize copyright on video game art",
+        "Patents are cheaper to litigate"
+      ],
+      correct: 1,
+      explain: "Going after the <em>capture mechanic</em> via patent is a classic IP strategy — it sidesteps the messy 'is the art too similar?' debate and targets something concrete and harder to redesign. It also signals to other indie devs: copy our mechanics and we have ammunition."
+    },
+    {
+      q: "Pokémon Uranium had 1.5 million downloads before TPC issued a takedown. Why didn't TPC act <em>earlier</em>, when the project was small and obscure?",
+      context: "The fan game was in development openly for nine years. It only got a takedown when it became newsworthy.",
+      opts: [
+        "TPC didn't know the project existed",
+        "Enforcement is reactive and reputational — small projects aren't worth the PR cost, but a viral fan game becomes a brand-confusion risk",
+        "TPC was waiting for the project to fail on its own",
+        "Japanese law required them to wait until release"
+      ],
+      correct: 1,
+      explain: "This is the heart of the calibrated-enforcement strategy. Small, obscure fan projects are tolerated because crushing them generates negative press without protecting anything meaningful. Once a project crosses a visibility threshold, it starts to look like a competing product — and <em>then</em> the lawyers move."
+    },
+    {
+      q: "Why does TPC almost never sue individual Etsy sellers, even when their unlicensed merch clearly infringes?",
+      context: "Suing 50,000 small creators would be devastating PR. Issuing platform-level DMCA takedowns is invisible to the public.",
+      opts: [
+        "Etsy sellers are protected under fair use",
+        "Bulk platform takedowns achieve enforcement at scale without the PR damage of individual lawsuits — and preserve the appearance of fan tolerance",
+        "Etsy refuses to cooperate with rights holders",
+        "Individual sellers have too little money to make a lawsuit worthwhile"
+      ],
+      correct: 1,
+      explain: "Platform-level DMCA is the perfect compromise. It removes the infringement, costs almost nothing, generates zero headlines, and lets TPC publicly maintain a 'we love our fans' posture. The seller just gets a takedown notice — no lawsuit, no story."
+    },
+    {
+      q: "When Niantic sold its Pokémon GO division to Scopely in 2025, what was TPC's biggest <em>licensing-strategy</em> concern?",
+      context: "Niantic was a known partner with a specific culture. Scopely is a different company with different incentives.",
+      opts: [
+        "That the game's servers would shut down",
+        "That brand stewardship — monetization aggressiveness, content quality, player community treatment — would shift in ways that damage the Pokémon brand long-term",
+        "That players would stop playing",
+        "That Scopely would not pay royalties on time"
+      ],
+      correct: 1,
+      explain: "When you license your IP to a partner, you're trusting them with brand stewardship. A change of control means a new operator with potentially different views on monetization, content cadence, and community management. Smart licensors include change-of-control clauses precisely for this risk."
+    },
+    {
+      q: "TPC famously tolerated <strong>Smogon</strong>, the unofficial competitive Pokémon community with its own rules and tournaments — but cracked down on smaller fan tournaments using leaked builds. What principle is at work?",
+      context: "Smogon doesn't compete with TPC's products. Leaked-build tournaments do.",
+      opts: [
+        "TPC enforces based on the size of the community",
+        "TPC tolerates fan activity that <em>complements</em> the official ecosystem and acts against fan activity that <em>substitutes</em> for or undermines it",
+        "TPC's enforcement is random",
+        "Smogon paid TPC a licensing fee"
+      ],
+      correct: 1,
+      explain: "Complement vs. substitute is the cleanest mental model for fan-content tolerance. Fan art, theory crafting, and unofficial competitive scenes drive engagement with official products. ROM hacks of unreleased games or tournaments using leaked content directly substitute for, and devalue, official offerings."
+    },
+    {
+      q: "After the 2024 'Teraleak' exposed unreleased designs and internal documents, fan wikis openly discussed the leaked content. What's the realistic enforcement ceiling here?",
+      context: "Information, once released to the internet, cannot be 'un-released'. But TPC must still respond.",
+      opts: [
+        "TPC can sue every wiki that hosts the information",
+        "TPC pursues the original leakers (deterrence) but largely tolerates downstream discussion (impractical to suppress) — the goal becomes deterrence of future leaks, not erasure of this one",
+        "TPC ignores the leak entirely",
+        "TPC files takedowns against every fan who mentions the leak"
+      ],
+      correct: 1,
+      explain: "When information escapes containment, smart IP holders shift their goal. You can't put it back in the bottle, but you can make the <em>next</em> leaker think twice. Going after individual fans who merely discuss leaks is unwinnable and PR-toxic."
+    },
+    {
+      q: "From a <strong>licensing revenue</strong> perspective, what is the single biggest risk of TPC over-enforcing against its fanbase?",
+      context: "Think about what makes Pokémon different from other big franchises.",
+      opts: [
+        "Lawsuits are expensive",
+        "Reduced fan engagement directly weakens the value proposition TPC sells to its commercial licensees (McDonald's, Longchamp, Build-A-Bear, etc.) — the brand's licensing premium depends on cultural relevance kept alive by fans",
+        "Fans might switch to Yu-Gi-Oh!",
+        "Government regulators might intervene"
+      ],
+      correct: 1,
+      explain: "This is the strategic punch line. TPC's licensees pay premium rates because Pokémon has cultural heat. That heat comes from fan activity. Over-enforcement → cooler fanbase → weaker brand → lower licensing rates → less revenue. The fanbase isn't a side effect of the business; it <em>is</em> the business."
+    },
+    {
+      q: "Pokémon GO is a textbook <strong>brand licensing deal</strong>. Niantic built the technology and operates the game; TPC provides the IP. In a typical structure like this, who would normally control creative decisions like which Pokémon appear and when?",
+      context: "Licensors usually retain creative approval rights even when the licensee operates the product.",
+      opts: [
+        "The licensee (Niantic) — they built the game",
+        "The licensor (TPC) retains creative approval over how the IP is used; the licensee operates the product within agreed brand guidelines",
+        "Whichever party has the larger user base",
+        "It's split 50/50 by default"
+      ],
+      correct: 1,
+      explain: "Licensors who care about brand integrity always retain creative approval. The contract typically gives the licensee operational freedom (game updates, monetization mechanics, technical roadmap) while the licensor controls how characters are depicted, what new IP is introduced, and how the brand is positioned."
+    },
+    {
+      q: "TPC has launched several <em>official</em> creator programs (e.g., the Pokémon TCG content creator program) that give selected fans access, early reveals, and revenue share. Strategically, what does this accomplish?",
+      context: "Why pay creators who would have made content anyway?",
+      opts: [
+        "It generates additional ad revenue for TPC",
+        "It converts unmanaged fan creativity into <em>managed</em> brand-aligned content — TPC gets influence over messaging, and the most influential fan voices are now incentive-aligned with the licensor",
+        "It is required by law in most jurisdictions",
+        "It replaces traditional advertising"
+      ],
+      correct: 1,
+      explain: "Official creator programs are the carrot to enforcement's stick. Instead of fighting the fan-creator economy, TPC co-opts the top of it. Now the biggest voices are incentivized to follow brand guidelines, and TPC gets a feedback channel into the community without needing to litigate."
+    },
+    {
+      q: "If you were advising TPC on a single guiding principle for navigating the fan-vs-IP tension, which is the most defensible long-term strategy?",
+      context: "There's no perfect answer. But there's a most defensible one.",
+      opts: [
+        "Maximum enforcement against all unauthorized uses to protect every legal precedent",
+        "No enforcement at all — let the fanbase do whatever it wants",
+        "Calibrated, transparent enforcement: aggressive against substitutes (competing products, leaks, commercial knock-offs) and tolerant of complements (fan art, non-commercial creativity, unofficial competitive scenes), supported by official creator programs that channel the most influential fan energy",
+        "Outsource all enforcement decisions to the licensees"
+      ],
+      correct: 2,
+      explain: "There is no zero-enforcement option for a brand worth $150B+ — investors, licensees, and trademark law all require active defense. But maximum enforcement destroys the goose laying the golden eggs. The defensible position is <em>calibrated</em> enforcement: protect the commercial core, tolerate the cultural penumbra, and build official channels that make the most influential fans collaborators rather than adversaries."
+    }
+  ];
+
+  // ============ STATE ============
+  let answers = Array(QUESTIONS.length).fill(null);
+  let submitted = false;
+
+  // ============ RENDER QUIZ ============
+  const quizContainer = document.getElementById('quiz-container');
+  QUESTIONS.forEach((qd, idx) => {
+    const block = document.createElement('div');
+    block.className = 'quiz-question';
+    block.innerHTML = `
+      <div class="q-number">Q${String(idx+1).padStart(2,'0')}</div>
+      <div class="q-prompt">${qd.q}</div>
+      <div class="q-context">📋 ${qd.context}</div>
+      <div class="options" data-q="${idx}">
+        ${qd.opts.map((opt, i) => `
+          <button class="option" data-opt="${i}">
+            <span class="letter">${String.fromCharCode(65+i)}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="feedback" id="fb-${idx}"></div>
+    `;
+    quizContainer.appendChild(block);
+  });
+
+  // ============ ANSWER HANDLING ============
+  document.querySelectorAll('.option').forEach(btn => {
+    btn.addEventListener('click', e => {
+      if (submitted) return;
+      const wrap = btn.parentElement;
+      const qIdx = parseInt(wrap.dataset.q);
+      const optIdx = parseInt(btn.dataset.opt);
+      wrap.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+      btn.classList.add('selected');
+      answers[qIdx] = optIdx;
+      updateProgress();
+    });
+  });
+
+  function updateProgress() {
+    const answered = answers.filter(a => a !== null).length;
+    document.getElementById('progress-text').textContent = `${answered} / ${QUESTIONS.length}`;
+    document.getElementById('progress-fill').style.width = `${(answered/QUESTIONS.length)*100}%`;
+    document.getElementById('submit-btn').disabled = answered < QUESTIONS.length;
+  }
+
+  // ============ SUBMIT ============
+  document.getElementById('submit-btn').addEventListener('click', () => {
+    submitted = true;
+    let correctCount = 0;
+    answers.forEach((ans, idx) => {
+      const qd = QUESTIONS[idx];
+      const wrap = document.querySelector(`.options[data-q="${idx}"]`);
+      const isCorrect = ans === qd.correct;
+      if (isCorrect) correctCount++;
+
+      wrap.querySelectorAll('.option').forEach((btn, i) => {
+        btn.classList.add('disabled');
+        if (i === qd.correct) btn.classList.add('correct');
+        else if (i === ans) btn.classList.add('incorrect');
+      });
+
+      const fb = document.getElementById(`fb-${idx}`);
+      fb.classList.add('show', isCorrect ? 'correct' : 'incorrect');
+      fb.innerHTML = `<strong>${isCorrect ? '✓ CORRECT' : '✗ INCORRECT'}</strong>${qd.explain}`;
+    });
+
+    document.getElementById('score-display').textContent = `★ ${correctCount}`;
+    showResult(correctCount);
+    document.getElementById('submit-btn').style.display = 'none';
+  });
+
+  // ============ RESULT ============
+  function showResult(score) {
+    const total = QUESTIONS.length;
+    const pct = score/total;
+    const banner = document.getElementById('result-banner');
+    const titleEl = document.getElementById('result-title');
+    const msgEl = document.getElementById('result-msg');
+    const rewardBtn = document.getElementById('reward-btn');
+
+    document.getElementById('result-score').textContent = `${score}/${total}`;
+
+    if (pct >= 0.8) {
+      banner.classList.add('win');
+      titleEl.textContent = '★ ELITE FOUR — IP STRATEGIST ★';
+      msgEl.innerHTML = "Outstanding. You can navigate the calibrated-enforcement playbook with real fluency. <strong>You've earned a special booster pack pull.</strong>";
+      rewardBtn.style.display = 'inline-block';
+    } else if (pct >= 0.6) {
+      titleEl.textContent = 'Gym Leader — Solid Performance';
+      msgEl.textContent = "Good grasp of the fundamentals. Re-read the framework section, especially the complement-vs-substitute logic, and try again to unlock the bonus reward.";
+    } else {
+      titleEl.textContent = 'Trainer in Training';
+      msgEl.textContent = "Don't worry — this case is genuinely difficult. Review the briefing and the case files, focus on why TPC enforces selectively rather than uniformly, and run it again.";
+    }
+
+    document.getElementById('result-section').classList.add('show');
+    document.getElementById('result-section').scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+
+  // ============ RESTART ============
+  document.getElementById('restart-btn').addEventListener('click', () => {
+    location.reload();
+  });
+
+  // ============ CARD PACK ============
+  const PACK_CARDS = [
+    {
+      type: 'fire',
+      name: 'CEASEACEAR',
+      hp: '120 HP',
+      art: '⚖️',
+      meta: 'Stage 1 · Evolves from Letter',
+      attackName: 'Takedown Order',
+      attackDmg: '90',
+      flavor: 'Its bite removes 9 million YouTube videos per second. Fan content disappears before it can blink.'
+    },
+    {
+      type: 'water',
+      name: 'LICENSADUCK',
+      hp: '70 HP',
+      art: '🦆',
+      meta: 'Basic · Royalty Type',
+      attackName: 'Royalty Stream',
+      attackDmg: '20×',
+      flavor: 'Generates passive income while staring blankly. Has never read a contract it signed.'
+    },
+    {
+      type: 'grass',
+      name: 'FANBASAUR',
+      hp: '110 HP',
+      art: '🌿',
+      meta: 'Basic · Loyalty Type',
+      attackName: 'Viral Bloom',
+      attackDmg: '60',
+      flavor: 'Defends its trainer fiercely, until the trainer issues one takedown too many. Then it leaves forever.'
+    },
+    {
+      type: 'electric',
+      name: 'PALWORLDCHU',
+      hp: '90 HP',
+      art: '⚡',
+      meta: 'Basic · Disputed Type',
+      attackName: 'Patent Shock',
+      attackDmg: '70',
+      flavor: 'Looks suspiciously familiar. Wields a shotgun. Currently being sued in three jurisdictions.'
+    },
+    {
+      type: 'psychic',
+      name: 'LEAKACHU',
+      hp: '60 HP',
+      art: '📡',
+      meta: 'Basic · Chaos Type',
+      attackName: 'Teraleak',
+      attackDmg: '40+',
+      flavor: 'Once it spills your secrets, no court order in the world can put them back. Enforcement is purely deterrent.'
+    }
+  ];
+
+  document.getElementById('reward-btn').addEventListener('click', () => {
+    document.getElementById('pack-modal').classList.add('show');
+  });
+
+  document.getElementById('close-modal').addEventListener('click', closePack);
+  document.getElementById('close-after')?.addEventListener('click', closePack);
+
+  function closePack() {
+    document.getElementById('pack-modal').classList.remove('show');
+    // reset for re-opening
+    document.getElementById('pack-stage-1').style.display = 'block';
+    document.getElementById('cards-reveal').classList.remove('show');
+    document.getElementById('booster-pack').classList.remove('opened');
+    document.getElementById('cards-grid').innerHTML = '';
+    document.getElementById('holo-slot').innerHTML = '';
+  }
+
+  document.getElementById('booster-pack').addEventListener('click', openPack);
+
+  function openPack() {
+    const pack = document.getElementById('booster-pack');
+    pack.classList.add('opened');
+
+    setTimeout(() => {
+      document.getElementById('pack-stage-1').style.display = 'none';
+      const cardsReveal = document.getElementById('cards-reveal');
+      cardsReveal.classList.add('show');
+      renderCards();
+    }, 700);
+  }
+
+  function renderCards() {
+    const grid = document.getElementById('cards-grid');
+    // pick 4 random regular cards
+    const pool = [...PACK_CARDS].sort(() => Math.random() - 0.5).slice(0, 4);
+    pool.forEach(c => {
+      const el = document.createElement('div');
+      el.className = `tcg-card card-${c.type}`;
+      el.innerHTML = `
+        <div class="card-inner">
+          <div class="card-header">
+            <div class="card-name">${c.name}</div>
+            <div class="card-hp">${c.hp}</div>
+          </div>
+          <div class="card-art">${c.art}</div>
+          <div class="card-meta">${c.meta}</div>
+          <div class="card-attack">
+            <div class="card-attack-name">${c.attackName}</div>
+            <div class="card-attack-dmg">${c.attackDmg}</div>
+          </div>
+          <div class="card-flavor">${c.flavor}</div>
+        </div>
+      `;
+      grid.appendChild(el);
+    });
+
+    // ULTRA RARE TRUMPACHU
+    const holo = document.createElement('div');
+    holo.className = 'holo-card';
+    holo.innerHTML = `
+      <div class="holo-inner">
+        <div class="holo-rarity">★★★ ULTRA RARE</div>
+        <div class="card-header">
+          <div class="card-name">TRUMPACHU</div>
+          <div class="card-hp">300 HP</div>
+        </div>
+        <div class="card-art">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+            <!-- background glow -->
+            <defs>
+              <radialGradient id="bgGlow" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#fff3a0" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#ff8c00" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="hairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffd24a"/>
+                <stop offset="100%" stop-color="#e89a1c"/>
+              </linearGradient>
+              <linearGradient id="suitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1a2547"/>
+                <stop offset="100%" stop-color="#0a1228"/>
+              </linearGradient>
+              <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffc88a"/>
+                <stop offset="100%" stop-color="#f4a460"/>
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="90" r="85" fill="url(#bgGlow)"/>
+
+            <!-- suit shoulders -->
+            <path d="M 30 200 Q 30 140 70 130 L 130 130 Q 170 140 170 200 Z" fill="url(#suitGrad)" stroke="#000" stroke-width="2"/>
+
+            <!-- white shirt collar -->
+            <path d="M 80 130 L 100 155 L 120 130 L 115 175 L 85 175 Z" fill="#fff" stroke="#000" stroke-width="1.5"/>
+
+            <!-- the famous long red tie -->
+            <path d="M 95 145 L 105 145 L 108 200 L 92 200 Z" fill="#d4002a" stroke="#000" stroke-width="1.5"/>
+            <path d="M 95 145 L 105 145 L 103 152 L 97 152 Z" fill="#a4001a" stroke="#000" stroke-width="1"/>
+
+            <!-- neck -->
+            <rect x="88" y="115" width="24" height="20" fill="url(#skinGrad)" stroke="#000" stroke-width="1.5"/>
+
+            <!-- face: rounded square, slightly tan -->
+            <ellipse cx="100" cy="85" rx="45" ry="48" fill="url(#skinGrad)" stroke="#000" stroke-width="2"/>
+
+            <!-- pikachu-style red cheek circles (cute Pokémon nod) -->
+            <circle cx="68" cy="98" r="8" fill="#ee1515" opacity="0.7"/>
+            <circle cx="132" cy="98" r="8" fill="#ee1515" opacity="0.7"/>
+
+            <!-- squinty cartoon eyes -->
+            <path d="M 75 78 Q 82 73 90 78" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M 110 78 Q 118 73 125 78" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- tiny eye dots -->
+            <circle cx="83" cy="79" r="1.5" fill="#000"/>
+            <circle cx="117" cy="79" r="1.5" fill="#000"/>
+
+            <!-- pursed mouth -->
+            <ellipse cx="100" cy="108" rx="9" ry="4" fill="#c87060" stroke="#000" stroke-width="1.5"/>
+            <line x1="92" y1="108" x2="108" y2="108" stroke="#000" stroke-width="1"/>
+
+            <!-- THE HAIR — the iconic swoop -->
+            <path d="M 55 70
+                     Q 50 45 75 35
+                     Q 90 28 105 32
+                     Q 130 25 150 45
+                     Q 158 60 150 75
+                     Q 145 60 130 55
+                     Q 145 70 140 80
+                     Q 125 65 110 60
+                     Q 120 75 115 85
+                     Q 95 65 80 65
+                     Q 90 78 85 88
+                     Q 70 70 60 75
+                     Q 65 62 55 70 Z"
+                  fill="url(#hairGrad)" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+
+            <!-- hair highlight swoop -->
+            <path d="M 70 45 Q 95 35 130 42" stroke="#fff5c2" stroke-width="2" fill="none" opacity="0.7"/>
+
+            <!-- tiny lightning bolt in the corner (Pokémon vibe) -->
+            <path d="M 165 25 L 158 40 L 165 40 L 160 55 L 175 35 L 168 35 L 173 25 Z"
+                  fill="#ffd700" stroke="#000" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="card-meta">Legendary · Negotiator Type</div>
+        <div class="card-attack">
+          <div class="card-attack-name">The Art of the Deal</div>
+          <div class="card-attack-dmg">∞</div>
+        </div>
+        <div class="card-attack">
+          <div class="card-attack-name">Tariff Slam</div>
+          <div class="card-attack-dmg">250</div>
+        </div>
+        <div class="card-flavor">It is said no licensing dispute has ever survived its golden gaze. Believed to extract the most tremendous, the most beautiful royalty rates the world has ever seen. Many people are saying this. Tremendous Pokémon. Truly tremendous.</div>
+      </div>
+    `;
+    document.getElementById('holo-slot').appendChild(holo);
+  }
+</script>
+</body>
+</html>
